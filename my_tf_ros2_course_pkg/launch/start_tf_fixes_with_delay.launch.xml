@@ -6,7 +6,4 @@
     <node pkg="my_tf_ros2_course_pkg" exec="cam_bot_odom_to_tf_pub_late_tf_fixed.py" name="cam_bot_odom_to_tf_pub_late_tf_fixed_node">
     </node>
 
-    <node pkg="my_tf_ros2_course_pkg" exec="move_generic_model_with_delay.py" name="move_generic_model_with_delay_node">
-    </node>
-
 </launch>

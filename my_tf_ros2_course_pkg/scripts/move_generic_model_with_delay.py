@@ -96,38 +96,23 @@ class CamBotMove(Node):
         else:
             self.get_logger().warning("No Coordinates available yet...")
 
-    def get_model_pose_from_tf(self, origin_frame="world", dest_frame="camera_bot_base_link", delay_time=6.0):
+    def get_model_pose_from_tf(self, origin_frame="world", dest_frame="camera_bot_base_link"):
         """
         We extract the pose from the Tf
         """
         # Look up for the transformation between dest_frame and turtle2 frames
         # and send velocity commands for turtle2 to reach dest_frame
-
         try:
-
-            # when = self.get_clock().now() - rclpy.time.Duration(seconds=5.0)
-            # trans = self.tf_buffer.lookup_transform_full(
-            #     target_frame=dest_frame,
-            #     target_time=rclpy.time.Time(),
-            #     source_frame=origin_frame,
-            #     source_time=when,
-            #     fixed_frame='world',
-            #     timeout=rclpy.time.Duration(seconds=0.05))
-
-            when = self.get_clock().now() - rclpy.time.Duration(seconds=5.0)
+            #now = rclpy.time.Time()
+            when = self.get_clock().now()  # - rclpy.time.Duration(seconds=5.0)
             trans = self.tf_buffer.lookup_transform(
-                dest_frame,
                 origin_frame,
+                dest_frame,
                 when,
-                timeout=rclpy.time.Duration(seconds=0.05))
-
+                timeout=rclpy.time.Duration(seconds=1.0))
         except TransformException as ex:
             self.get_logger().error(
                 f'Could not transform {origin_frame} to {dest_frame}: {ex}')
-            return None
-        except ValueError as ex:
-            self.get_logger().error(
-                f'Not enough time passed Could not transform {origin_frame} to {dest_frame}: {ex}')
             return None
 
         translation_pose = trans.transform.translation
